@@ -59,9 +59,11 @@ rilis core baru. Hasil aktual verifikasi dicatat di bagian akhir.
 ## 5. Git & GitHub
 
 - [x] `git init` dan commit lokal dibuat setelah review `git status`.
-- [ ] Remote GitHub diverifikasi/dibuat.
-- [ ] Push ke GitHub.
-- [ ] GitHub Release/topik repo (jika diminta).
+- [x] Remote GitHub dibuat dan diverifikasi:
+      `origin = https://github.com/enphiliaa223-hub/echelon-security.git` (publik).
+- [x] Push ke GitHub: branch `main` = `origin/main`.
+- [x] Deskripsi dan 11 topik repo diatur.
+- [ ] GitHub Release/tag `v0.1.0` belum dibuat (opsional, menunggu permintaan).
 
 ## Hasil Verifikasi Aktual (30 Desember 2026, Windows)
 
@@ -76,4 +78,4 @@ rilis core baru. Hasil aktual verifikasi dicatat di bagian akhir.
 | OpenCode | Parsial | Discovery agent/skill terverifikasi pada `opencode v2.0.26`; sesi model penuh dan eksekusi command **NOT VERIFIED**. |
 | Paket universal | Tervalidasi | 5 skill lolos validasi frontmatter; manifes YAML valid; installer dijalankan. |
 | Secret scan | Ditinjau | Lihat bagian 4 dan laporan rilis. |
-| GitHub | Menunggu konfirmasi | `gh` login sebagai `enphiliaa223-hub`; belum ada remote/commit sebelum inisialisasi. |
+| GitHub | Dipublikasikan (publik) | `https://github.com/enphiliaa223-hub/echelon-security`; branch `main`; 11 topik; lisensi terdeteksi MIT; commit awal `74b9266`; GitHub Release belum dibuat. |
