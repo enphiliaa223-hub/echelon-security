@@ -1,0 +1,71 @@
+# ECHELON SECURITY skill metadata (YAML metadata + Markdown instructions).
+# Enforcement lives in the compiled binary; skills are guidance/contracts.
+version: 1
+framework: ECHELON SECURITY
+skills:
+  - id: orchestrator
+    file: orchestrator.md
+    role: coordinator
+    stage: all
+    activity: null
+    summary: Plans authorized assessments, assigns specialists, enforces policy, resolves conflicts, and summarizes results.
+  - id: research
+    file: research.md
+    role: specialist
+    stage: collect
+    activity: passive_research
+    summary: Offline lookup in the validated local knowledge catalog with provenance recorded as evidence.
+  - id: web
+    file: web.md
+    role: specialist
+    stage: collect
+    activity: http_header_review
+    summary: Static review of user-supplied captured HTTP response headers and cookie attributes.
+  - id: api
+    file: api.md
+    role: specialist
+    stage: collect
+    activity: api_spec_review
+    summary: Static review of user-supplied OpenAPI/Swagger JSON for defensive posture signals.
+  - id: network
+    file: network.md
+    role: specialist
+    stage: collect
+    activity: network_inventory
+    summary: Optional approved nmap inventory with fixed non-destructive flags.
+  - id: source_code
+    file: source_code.md
+    role: specialist
+    stage: collect
+    activity: source_code_review
+    summary: Read-only local secret/pattern review with redaction; optional approved semgrep/gitleaks.
+  - id: infrastructure
+    file: infrastructure.md
+    role: specialist
+    stage: collect
+    activity: infrastructure_review
+    summary: Optional approved local trivy filesystem scan; records availability honestly.
+  - id: evidence
+    file: evidence.md
+    role: specialist
+    stage: validate
+    activity: evidence_management
+    summary: Consolidates evidence and computes a deterministic bundle digest.
+  - id: validator
+    file: validator.md
+    role: specialist
+    stage: validate
+    activity: validation
+    summary: Independent validation rules; scanner-only findings never become Confirmed.
+  - id: risk
+    file: risk.md
+    role: specialist
+    stage: risk
+    activity: risk_assessment
+    summary: Hybrid explainable risk scoring with severity separate from confidence.
+  - id: reporting
+    file: reporting.md
+    role: specialist
+    stage: report
+    activity: reporting
+    summary: Generates simple, technical, bug bounty, enterprise, and research reports; never sends disclosures.

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "OWASP-Top10-2021",
+    "category": "owasp",
+    "title": "OWASP Top 10:2021 — Web Application Security Risks",
+    "summary": "Awareness document listing the ten most critical web application security risks: broken access control, cryptographic failures, injection, insecure design, security misconfiguration, vulnerable and outdated components, identification and authentication failures, software and data integrity failures, security logging and monitoring failures, and server-side request forgery.",
+    "references": ["https://owasp.org/Top10/"],
+    "source_reputation": 95,
+    "published": "2021",
+    "verified": true,
+    "tags": ["web", "top10", "owasp", "access-control", "injection"]
+  },
+  {
+    "id": "OWASP-SecureHeaders",
+    "category": "owasp",
+    "title": "OWASP Secure Headers Project",
+    "summary": "Guidance on HTTP security response headers such as Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy.",
+    "references": ["https://owasp.org/www-project-secure-headers/"],
+    "source_reputation": 95,
+    "published": "ongoing",
+    "verified": true,
+    "tags": ["http", "headers", "csp", "hsts", "web"]
+  },
+  {
+    "id": "OWASP-API-Security-Top10-2023",
+    "category": "owasp",
+    "title": "OWASP API Security Top 10:2023",
+    "summary": "API-specific risks including broken object level authorization, broken authentication, broken object property level authorization, unrestricted resource consumption, broken function level authorization, unrestricted access to sensitive business flows, server-side request forgery, security misconfiguration, improper inventory management and unsafe consumption of APIs.",
+    "references": ["https://owasp.org/API-Security/editions/2023/en/0x00-header/"],
+    "source_reputation": 95,
+    "published": "2023",
+    "verified": true,
+    "tags": ["api", "owasp", "authorization", "rate-limit"]
+  },
+  {
+    "id": "CWE-79",
+    "category": "cwe",
+    "title": "CWE-79: Improper Neutralization of Input During Web Page Generation (XSS)",
+    "summary": "Cross-site scripting occurs when untrusted input reaches a web page without appropriate output encoding or sanitization, allowing attacker-controlled script execution in a victim's browser.",
+    "references": ["https://cwe.mitre.org/data/definitions/79.html"],
+    "source_reputation": 95,
+    "published": "2006",
+    "verified": true,
+    "tags": ["xss", "web", "injection", "encoding"]
+  },
+  {
+    "id": "CWE-89",
+    "category": "cwe",
+    "title": "CWE-89: Improper Neutralization of Special Elements used in an SQL Command (SQL Injection)",
+    "summary": "SQL injection occurs when untrusted input is incorporated into SQL commands without proper neutralization, potentially allowing data disclosure or modification.",
+    "references": ["https://cwe.mitre.org/data/definitions/89.html"],
+    "source_reputation": 95,
+    "published": "2006",
+    "verified": true,
+    "tags": ["sql", "injection", "database"]
+  },
+  {
+    "id": "CWE-522",
+    "category": "cwe",
+    "title": "CWE-522: Insufficiently Protected Credentials",
+    "summary": "Credentials are transmitted or stored without adequate protection, such as plaintext passwords, hardcoded secrets, or insecure storage.",
+    "references": ["https://cwe.mitre.org/data/definitions/522.html"],
+    "source_reputation": 95,
+    "published": "2006",
+    "verified": true,
+    "tags": ["credentials", "secrets", "hardcoded", "source-code"]
+  },
+  {
+    "id": "CWE-798",
+    "category": "cwe",
+    "title": "CWE-798: Use of Hard-coded Credentials",
+    "summary": "The software contains hard-coded cryptographic keys, passwords, or tokens that can be extracted from the source or binaries and reused by attackers.",
+    "references": ["https://cwe.mitre.org/data/definitions/798.html"],
+    "source_reputation": 95,
+    "published": "2009",
+    "verified": true,
+    "tags": ["secrets", "hardcoded", "source-code", "credentials"]
+  },
+  {
+    "id": "CVE-2021-44228",
+    "category": "cve",
+    "title": "CVE-2021-44228: Apache Log4j2 JNDI Remote Code Execution (Log4Shell)",
+    "summary": "Apache Log4j2 versions 2.0-beta9 through 2.14.1 allowed JNDI lookups in log messages to load attacker-controlled code under certain conditions. Remediation: upgrade to 2.17.1 or later (or vendor-fixed versions) and review exposure.",
+    "references": ["https://nvd.nist.gov/vuln/detail/CVE-2021-44228", "https://logging.apache.org/log4j/2.x/security.html"],
+    "source_reputation": 98,
+    "published": "2021-12-10",
+    "verified": true,
+    "tags": ["cve", "log4j", "rce", "java", "jndi"]
+  },
+  {
+    "id": "CVE-2014-0160",
+    "category": "cve",
+    "title": "CVE-2014-0160: OpenSSL Heartbleed Information Disclosure",
+    "summary": "A missing bounds check in the OpenSSL TLS heartbeat extension allowed reading up to 64KB of process memory per heartbeat, potentially exposing session keys and credentials.",
+    "references": ["https://nvd.nist.gov/vuln/detail/CVE-2014-0160"],
+    "source_reputation": 98,
+    "published": "2014-04-07",
+    "verified": true,
+    "tags": ["cve", "openssl", "tls", "heartbleed"]
+  },
+  {
+    "id": "MITRE-ATTACK",
+    "category": "mitre_attack",
+    "title": "MITRE ATT&CK — Adversarial Tactics and Techniques",
+    "summary": "A curated knowledge base of adversary tactics and techniques based on real-world observations. Useful for threat modeling and mapping defensive coverage.",
+    "references": ["https://attack.mitre.org/", "https://attack.mitre.org/resources/"],
+    "source_reputation": 95,
+    "published": "ongoing",
+    "verified": true,
+    "tags": ["mitre", "attack", "threat-modeling", "blue-team"]
+  }
+]

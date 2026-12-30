@@ -1,0 +1,88 @@
+# ECHELON SECURITY — Universal AI skill package manifest
+# Version stays aligned with the core project (0.1.0); packaging does not imply
+# a new core release. `runtime_verified` is true only when the integration was
+# exercised end-to-end in the host runtime; see each platform note and
+# COMPATIBILITY.md for exactly what was verified.
+package: echelon-ai-integration
+version: 0.1.0
+framework: ECHELON SECURITY
+tagline: "Intelligence. Evidence. Validation. Security."
+core_instructions: core/ECHELON-CORE.md
+cli_binary: echelon
+license: MIT
+
+skills:
+  - id: echelon-security
+    path: skills/echelon-security/SKILL.md
+    role: entry-point
+    summary: Identity, non-negotiable rules, start workflow, CLI contract, error handling.
+  - id: echelon-web-api-review
+    path: skills/echelon-web-api-review/SKILL.md
+    role: specialist
+    summary: Static HTTP header-capture and OpenAPI spec review (no live requests).
+  - id: echelon-source-review
+    path: skills/echelon-source-review/SKILL.md
+    role: specialist
+    summary: Read-only local source/secret review with redaction; optional approved Semgrep/Gitleaks/Trivy.
+  - id: echelon-network-inventory
+    path: skills/echelon-network-inventory/SKILL.md
+    role: specialist
+    summary: Optional approved non-destructive nmap inventory; requires active testing + tool approval.
+  - id: echelon-evidence-reporting
+    path: skills/echelon-evidence-reporting/SKILL.md
+    role: specialist
+    summary: Evidence/audit verification, five report kinds, responsible disclosure draft (DRAFT — NOT SENT).
+
+# Frontmatter contract used by the universal skills:
+#   name == directory slug; description present and <= 1024 characters;
+#   SKILL.md <= 262144 bytes. This satisfies both OpenBot home-skill parsing
+#   and OpenCode skill discovery.
+skill_frontmatter:
+  name_matches_slug: true
+  max_description_chars: 1024
+  max_file_bytes: 262144
+
+platforms:
+  opencode:
+    mode: native_agent
+    directory: opencode
+    runtime_verified: false
+    discovery_verified: true
+    components:
+      - .opencode/agents/echelon.md
+      - .opencode/agents/echelon-web-api.md
+      - .opencode/agents/echelon-source.md
+      - .opencode/agents/echelon-evidence.md
+      - .opencode/commands/start.md
+      - .opencode/commands/echelon-report.md
+      - .opencode/skills/echelon-*/SKILL.md
+    note: Agent and skill discovery verified with OpenCode v2.0.26; full model turn not executed.
+  openbot:
+    mode: adapter_package
+    directory: openbot
+    runtime_verified: false
+    discovery_verified: false
+    components:
+      - "%USERPROFILE%/.agents/skills/echelon-*/SKILL.md (home skills)"
+      - "OpenBot agent AGENTS.md from openbot/agent/AGENTS.md (manual/scripted install)"
+    note: Files installed and validated against OpenBot 0.95.0 home-skill rules; loading inside a live OpenBot session not observed.
+  claude-code:
+    mode: skill_export
+    runtime_verified: false
+    note: Export/install manually per Claude Code documentation; not executed here.
+  claude-agent-skills:
+    mode: skill_export
+    runtime_verified: false
+    note: SKILL.md folders follow the portable Agent Skills layout; not executed here.
+  chatgpt:
+    mode: manual_setup
+    runtime_verified: false
+    note: Conversational host; no local CLI execution. Guidance only.
+  antigravity:
+    mode: skill_export
+    runtime_verified: false
+    note: Export/adapt manually; not executed here.
+  generic:
+    mode: skill_export
+    runtime_verified: false
+    note: Portable SKILL.md folders + core instructions; host runtime not verified.

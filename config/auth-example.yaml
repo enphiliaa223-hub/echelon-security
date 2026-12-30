@@ -1,0 +1,49 @@
+# ECHELON SECURITY — contoh konteks otorisasi (TEMPLATE).
+#
+# Ini BUKAN otorisasi nyata. Semua nilai adalah placeholder.
+# 1. Ganti target_owner, approved_by, reference, dan scope dengan data sebenarnya.
+# 2. status: pending sehingga tidak bisa dipakai. Setelah ditinjau manusia,
+#    ubah menjadi status: active.
+# 3. Impor dengan: echelon scope import auth.yaml
+# 4. Sebuah URL saja TIDAK PERNAH dianggap otorisasi; host harus tercantum
+#    di scope.domains (atau cidrs / paths) dan activity harus diizinkan.
+#
+# basis: owned | explicit_written | local_lab | bug_bounty
+#   - explicit_written wajib punya reference.
+#   - bug_bounty wajib punya reference atau scope.program_reference.
+id: AUTH-GANTI-DENGAN-ID-ANDA
+target_owner: GANTI-DENGAN-NAMA-PEMILIK-TARGET
+basis: local_lab
+scope:
+  domains:
+    - lab.example.invalid
+  cidrs:
+    - 192.168.56.0/24
+  paths:
+    - ./lab-samples
+  excluded_domains: []
+  excluded_cidrs: []
+  excluded_paths: []
+  activities:
+    - passive_research
+    - http_header_review
+    - api_spec_review
+    - source_code_review
+    - infrastructure_review
+    - network_inventory
+    - service_detection
+    - web_assessment
+    - validation
+    - risk_assessment
+    - reporting
+  excluded_activities: []
+  program_reference: null
+# Waktu UTC (RFC 3339). Harus valid_from < valid_until dan sekarang di dalam rentang.
+valid_from: "2026-01-01T00:00:00Z"
+valid_until: "2027-12-31T23:59:59Z"
+approved_by: GANTI-DENGAN-NAMA-PEMBERI-PERSETUJUAN
+reference: GANTI-DENGAN-NOMOR-TIKET-ATAU-SURAT
+notes: "Template hanya contoh. Tinjau ulang seluruh scope sebelum mengaktifkan."
+# active | pending | revoked  — assessments ditolak bila bukan active.
+status: pending
+created_at: "2026-01-01T00:00:00Z"

@@ -1,0 +1,18 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Fixture API", "version": "1.0.0"},
+  "servers": [{"url": "http://api.example.com/v1"}],
+  "components": {
+    "securitySchemes": {
+      "apiKeyQuery": {"type": "apiKey", "in": "query", "name": "api_key"}
+    }
+  },
+  "security": [],
+  "paths": {
+    "/items": {
+      "get": {
+        "responses": {"200": {"description": "ok"}}
+      }
+    }
+  }
+}

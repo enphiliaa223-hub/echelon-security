@@ -1,0 +1,4 @@
+/target
+/archive
+*.tmp
+auth-template.yaml

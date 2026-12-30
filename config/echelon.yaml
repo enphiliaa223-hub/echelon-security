@@ -1,0 +1,73 @@
+# ECHELON SECURITY — contoh konfigurasi workspace.
+# Salin ke config/echelon.yaml atau jalankan `echelon init`.
+# Default di bawah ini sengaja restriktif. `echelon config validate` menolak
+# require_human_approval=false dan allow_auto_install=true.
+platform: universal
+
+enabled_agents:
+  - research
+  - web
+  - api
+  - network
+  - source_code
+  - infrastructure
+  - evidence
+  - validator
+  - risk
+  - reporting
+
+tools:
+  # Adapter yang terdaftar. Mendaftar di sini tidak menginstal atau menjalankan apa pun.
+  enabled:
+    - nmap
+    - nuclei
+    - zap
+    - semgrep
+    - trivy
+    - gitleaks
+  default_timeout_secs: 120
+
+storage:
+  # Relatif terhadap --root workspace, atau path absolut.
+  root: archive
+  archive_jobs: true
+  keep_evidence: true
+
+research:
+  depth: standard
+  max_results: 20
+  # Hanya katalog lokal yang tervalidasi; tidak ada fetch ke internet.
+  offline_only: true
+  allowed_sources:
+    - nvd.nist.gov
+    - cve.org
+    - cwe.mitre.org
+    - owasp.org
+    - attack.mitre.org
+
+permissions:
+  # Wajib true; tidak bisa dimatikan.
+  require_human_approval: true
+  # Default false: activity aktif (nmap/web assessment) ditolak di lapisan eksekusi
+  # walaupun --approve-tools diberikan. Ubah hanya setelah Anda memahami risikonya
+  # dan memiliki izin tertulis yang sesuai.
+  allow_active_testing: false
+  # Wajib false; Echelon tidak pernah menginstal software.
+  allow_auto_install: false
+  # Batas waktu satu eksekusi tool (1..=3600 detik).
+  max_tool_runtime_secs: 120
+
+logging:
+  level: info
+  # Relatif terhadap storage.root.
+  audit_log: audit.jsonl
+
+data_retention:
+  days: 90
+  redact_secrets: true
+
+assessment:
+  max_concurrency: 2
+  max_tasks: 64
+  # simple | technical | bounty | enterprise | research
+  default_report_kind: technical

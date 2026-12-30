@@ -1,0 +1,12 @@
+[
+  {
+    "RuleID": "aws-access-token",
+    "Description": "AWS Access Key",
+    "File": "src/config.rs",
+    "StartLine": 42,
+    "StartColumn": 9,
+    "Match": "AKIAIOSFODNN7EXAMPLE",
+    "Secret": "AKIAIOSFODNN7EXAMPLE",
+    "Commit": "0000000000000000000000000000000000000000"
+  }
+]

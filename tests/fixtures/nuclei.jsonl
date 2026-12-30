@@ -1,0 +1,3 @@
+{"template-id":"http-missing-security-headers","info":{"name":"HTTP Missing Security Headers","severity":"info","description":"Some security headers are missing","reference":["https://owasp.org/www-project-secure-headers/"]},"host":"https://example.com","matched-at":"https://example.com/"}
+{"template-id":"exposed-panel","info":{"name":"Exposed Admin Panel","severity":"high","description":"Administrative panel reachable","reference":"https://example.com/advisory/exposed-panel"},"host":"https://example.com","matched-at":"https://example.com/admin"}
+{"template-id":"tls-old-version","info":{"name":"Old TLS Version","severity":"medium","description":"TLS 1.0 negotiated"},"host":"example.com:443"}
